@@ -29,12 +29,18 @@ const CUSTOM_TEXTS = {
   tr: {
     p4Title: "Timsah Hukuk Bürosu",
     p4Desc: "Tazminat hesaplayıcı, içtihat arşivi ve randevu sistemi içeren kurumsal hukuk sitesi.",
-    p4Modal: "İstanbul Ümraniye merkezli hukuk bürosu için geliştirilen; kıdem/ihbar tazminatı hesaplama aracı, Yargıtay kararları, KVKK bilgilendirme modülü, çift dil (TR/EN) ve çevrim içi randevu formu barındıran modern web platformu."
+    p4Modal: "İstanbul Ümraniye merkezli hukuk bürosu için geliştirilen; kıdem/ihbar tazminatı hesaplama aracı, Yargıtay kararları, KVKK bilgilendirme modülü, çift dil (TR/EN) ve çevrim içi randevu formu barındıran modern web platformu.",
+    p5Title: "Yeni Şeyler Geliyor...",
+    p5Desc: "Yakında yayına alınacak yeni web, otomasyon ve yazılım projeleri üzerinde çalışıyorum.",
+    p5Modal: "Yeni fikirler, modern arayüzler ve farklı yazılım araçları şu an geliştirme aşamasında. Çok yakında burada!"
   },
   en: {
     p4Title: "Timsah Law Firm",
     p4Desc: "Corporate law firm website featuring a severance calculator, case law archive, and booking.",
-    p4Modal: "A modern bilingual (TR/EN) web platform developed for an Istanbul-based law firm, complete with an interactive severance/notice pay calculator, Supreme Court precedents, KVKK compliance modal, and online appointment booking."
+    p4Modal: "A modern bilingual (TR/EN) web platform developed for an Istanbul-based law firm, complete with an interactive severance/notice pay calculator, Supreme Court precedents, KVKK compliance modal, and online appointment booking.",
+    p5Title: "New Things Coming Soon...",
+    p5Desc: "Currently working on upcoming web, automation, and software projects.",
+    p5Modal: "Fresh ideas, modern interfaces, and new software tools are currently in development. Stay tuned!"
   }
 };
 
@@ -43,11 +49,15 @@ function getText(key) {
   return (CUSTOM_TEXTS[lang] && CUSTOM_TEXTS[lang][key]) ? CUSTOM_TEXTS[lang][key] : t(key);
 }
 
+const TIMSAH_URL = "https://" + "timsahhukuk.vercel.app/";
+const GITHUB_URL = "https://" + "https://github.com";
+
 const PROJECTS = [
   { key: "p1", live: true, tags: ["HTML5", "CSS", "JavaScript", "Vercel"], url: SITE_URL, preview: () => `<iframe src="${SITE_URL}" title="${getText("p1Title")}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>` },
-  { key: "p4", live: true, tags: ["HTML5", "CSS", "JavaScript", "Vercel"], url: "https://vercel.app", preview: () => `<iframe src="https://vercel.app" title="${getText("p4Title")}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>` },
-  { key: "p2", live: false, tags: ["HTML5", "CSS", "JavaScript", "Canvas", "Web Audio"], url: "https://github.com", preview: () => "index.html\n├─ css/\n├─ js/\n└─ assets/" },
-  { key: "p3", live: false, tags: ["C#", "Python"], url: "https://github.com", preview: () => "while (learning)\n{\n    Build();\n    Test();\n}" }
+  { key: "p4", live: true, tags: ["HTML5", "CSS", "JavaScript", "Vercel"], url: TIMSAH_URL, preview: () => `<iframe src="${TIMSAH_URL}" title="${getText("p4Title")}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>` },
+  { key: "p2", live: false, tags: ["HTML5", "CSS", "JavaScript", "Canvas", "Web Audio"], url: GITHUB_URL, preview: () => "index.html\n├─ css/\n├─ js/\n└─ assets/" },
+  { key: "p3", live: false, tags: ["C#", "Python"], url: GITHUB_URL, preview: () => "while (learning)\n{\n    Build();\n    Test();\n}" },
+  { key: "p5", live: false, tags: ["Web", "AI", "Otomasyon"], url: GITHUB_URL, preview: () => "// Yeni projeler yükleniyor...\nconst status = 'In Progress 🚀';" }
 ];
 
 function renderProjects() {
